@@ -2,21 +2,21 @@
 
 `pm2 list`發現錯誤用 `pm2 log` 找原因
 
-![](error.png)
+![](images/error.png)
 
 原來是忘記 `npm install` ，安裝後用 `pm2 restart 0`  重新啟動
 
-![](npm_install.png)
+![](images/npm_install.png)
 
 把設定檔的 mode 從 cluster 改成 fork ，但 `pm2 restart` 後沒有成功更改，於是整個刪掉再從新開始
 
-![](delete_and_start.png)
+![](images/delete_and_start.png)
 
 
 ## reboot
 
 重新開機後連回去看 pm2 有沒有自動啟動
-![](reboot.png)
+![](images/reboot.png)
 
 
 ## nginx
@@ -54,22 +54,24 @@ server {
 
 用瀏覽器開，看前端有沒有正確顯示，以及操作後有沒有正確更新
 
-![](browser.png)
+![](images/browser.png)
 
 
 也用 curl 試試看
 
-![](curl_api.png)
+![](images/curl_api.png)
 
 ## 路徑
 
+```
 瀏覽器
-   │  GET http://<server>/api/posts/1
+  │  GET http://<server>/api/posts/1
   ▼
 nginx  (listen 80, nginx/threads.conf)
-   │  location /api/  → proxy_pass http://127.0.0.1:3000/
+  │  location /api/  → proxy_pass http://127.0.0.1:3000/
   ▼
 Node.js / Express  (backend/index.js, PORT 3000，由 pm2 的 threads-backend 啟動)
-   │  收到的是 GET /posts/1
+  │  收到的是 GET /posts/1
   ▼
 回應原路回到 nginx → 瀏覽器
+```
